@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year Bangaram ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #090b20, #25113d, #101c3c);
+  color: white;
+  text-align: center;
+  min-height: 100vh;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 35px 18px;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.page.active {
+  display: flex;
+}
+
+h1 {
+  color: #f5c7ff;
+  font-size: 2rem;
+}
+
+p {
+  line-height: 1.7;
+  font-size: 17px;
+}
+
+button {
+  border: none;
+  padding: 13px 25px;
+  border-radius: 25px;
+  background: #e7a8ed;
+  color: #24102e;
+  font-size: 16px;
+  font-weight: bold;
+  margin: 15px 5px;
+  cursor: pointer;
+}
+
+.photo {
+  width: 90%;
+  max-width: 420px;
+  max-height: 430px;
+  object-fit: contain;
+  border-radius: 18px;
+  border: 3px solid #dca8ed;
+  box-shadow: 0 0 20px #a75acb;
+  cursor: pointer;
+}
+
+.caption {
+  max-width: 480px;
+  margin: 20px auto;
+  color: #ffe5ff;
+  display: none;
+}
+
+.small {
+  color: #d9c5ed;
+  font-size: 14px;
+}
+
+.letter {
+  max-width: 550px;
+  background: #fff0df;
+  color: #512c4c;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: left;
+  line-height: 1.8;
+  display: none;
+  white-space: pre-line;
+}
+
+.envelope {
+  font-size: 100px;
+  cursor: pointer;
+  animation: float 1.5s infinite alternate;
+}
+
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-12px); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<section class="page active" id="intro">
+  <h1>Happy New Year Bangarammmm ❤️</h1>
+  <p>I just want you to remind our memories of this year...</p>
+  <p class="small">A little journey of us 💗</p>
+  <button onclick="showPage('memories')">Let's Begin ❤️</button>
+</section>
+
+<!-- MEMORIES -->
+<section class="page" id="memories">
+  <h1>Our Beautiful Memories 📸</h1>
+  <p id="memoryTitle">Memory 1</p>
+
+  <img id="memoryPhoto" class="photo" src="photo1.jpg"
+       alt="Our memory" onclick="showCaption()">
+
+  <p class="small">Tap the photo to read our memory ❤️</p>
+
+  <p id="memoryCaption" class="caption"></p>
+
+  <button onclick="nextMemory()">Next Memory ➜</button>
+</section>
+
+<!-- SWEET TEXTS -->
+<section class="page" id="texts">
+  <h1>Our Sweet Texts 💌</h1>
+  <p>
+    Every little conversation, every silly fight,
+    every caring message and every moment we shared
+    became a part of our story.
+  </p>
+  <p>Some memories are not just pictures... they are feelings. ❤️</p>
+  <button onclick="showPage('surprise')">Next Surprise 🎁</button>
+</section>
+
+<!-- SURPRISE -->
+<section class="page" id="surprise">
+  <h1>A Little Surprise For You 💗</h1>
+  <p>There is something I wanted to tell you...</p>
+  <div class="envelope" onclick="openLetter()">💌</div>
+  <p>Tap the letter, bangaram ❤️</p>
+
+  <div class="letter" id="letter">
+Happy new year bujiiii na bangaram😘😘😘😘😘
+
+Hope this year brings you abundance of happiness, joy, moneyyyy😋, good health and everythinggggg u deserve my love.
+
+This year was never easy for me… so many phases clg lo ayina neetho ayinaaa… but one thing was always making me feel spl was your love. Edpistav alage premistav… just because u scold me doesn't mean I should leave you… nuvv chupinche love was never before naaku.
+
+Chala misunderstandings vachi vundachu but remember one thing… I really love you bujiii. Inthakanna em cheppali neeku? U are really spl to me, like the best one in my life…
+
+I wish we could celebrate this new year together… kanisam next year????
+
+Hope this love continues. Nuvv nannu love cheyyi, nen ninnu baga chuskuntaaaa sare naaaa bujiiii.
+
+Ee 2027 lo ayina ekkuva godava padakeee pleaseee… anumaninchakeee. Nen alanti daani kadhu, kangaru padaku bujiii 🥲
+
+Hope we stay happyyy… with lots and lots of love and money.
+
+So that we can go to many places and make beautiful memories together ❤️❤️❤️❤️
+
+Once again happy new year bangaram😘😘😘😘😘😘😘😘
+  </div>
+
+  <button onclick="showPage('final')">One Last Thing ❤️</button>
+</section>
+
+<!-- FINAL -->
+<section class="page" id="final">
+  <h1>Always Keep Smiling, Bangaram ❤️</h1>
+  <p>
+    No matter how many ups and downs come,
+    I hope we keep choosing understanding,
+    happiness and beautiful memories.
+  </p>
+  <h1>Happy New Year 2027! 🎆</h1>
+  <p>With lots of love ❤️</p>
+</section>
+
+<script>
+const memories = [
+  {
+    photo: "photo1.jpg",
+    title: "February 20 ❤️",
+    caption: "Our first meet after so many days. We were going through a difficult phase, but meeting you again in Vizag felt so special. My first time in Vizag and so many emotions together."
+  },
+  {
+    photo: "photo2.jpg",
+    title: "April 4 💗",
+    caption: "Our proper dinner date and second meet of 2026. I cried a lot that night, but somehow it became a funny and unforgettable memory too."
+  },
+  {
+    photo: "photo3.jpg",
+    title: "A favourite picture 🥹",
+    caption: "Love this pic bujiii. One of those pictures that will always make me remember us."
+  },
+  {
+    photo: "photo4.jpg",
+    title: "June 24 💕",
+    caption: "Our third meet. We didn't even take photos that day. Feel laban 😂 But the memory is still special."
+  },
+  {
+    photo: "photo5.jpg",
+    title: "August 24 ❤️",
+    caption: "Such a beautiful meet. I loved this day so much and we took so many pictures together."
+  },
+  {
+    photo: "photo6.jpg",
+    title: "More August memories 📸",
+    caption: "So many pictures, so many little moments. One of my favourite days with you."
+  },
+  {
+    photo: "photo7.jpg",
+    title: "My Birthday 🎂",
+    caption: "Thank you for making my birthday special. It was the first time someone gave me a bouquet on my birthday. Even though it was only for a few hours, I loved it. Sorry for all the trouble too."
+  },
+  {
+    photo: "photo8.jpg",
+    title: "Birthday memories 💐",
+    caption: "A few hours together, but memories that will stay with me for a long time. Thank you for that special day."
+  },
+  {
+    photo: "photo9.jpg",
+    title: "December 20 🥹",
+    caption: "After four months, we finally met again. We had gone through a difficult phase, but seeing you again brought so many emotions."
+  },
+  {
+    photo: "photo10.jpg",
+    title: "Anduke I love you bangaram ❤️",
+    caption: "That day had so many emotions and tears, but the love and care we showed each other meant so much to me. Anduke I love you bangaram."
+  }
+];
+
+let current = 0;
+
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+  document.getElementById(id).classList.add("active");
+}
+
+function loadMemory() {
+  const memory = memories[current];
+  document.getElementById("memoryTitle").textContent = memory.title;
+
+  const photo = document.getElementById("memoryPhoto");
+  photo.src = memory.photo;
+
+  document.getElementById("memoryCaption").style.display = "none";
+  document.getElementById("memoryCaption").textContent = memory.caption;
+}
+
+function showCaption() {
+  document.getElementById("memoryCaption").style.display = "block";
+}
+
+function nextMemory() {
+  current++;
+
+  if (current < memories.length) {
+    loadMemory();
+  } else {
+    showPage("texts");
+  }
+}
+
+function openLetter() {
+  document.getElementById("letter").style.display = "block";
+}
+
+loadMemory();
+</script>
+
+</body>
+</html>
